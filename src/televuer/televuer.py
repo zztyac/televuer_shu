@@ -70,7 +70,7 @@ class TeleVuer:
         env_key = os.getenv("XR_TELEOP_KEY")
         if cert_file is None or key_file is None:
             # 1.Try environment variables
-            if env_cert and env_key:
+            if env_cert and env_key and Path(env_cert).exists() and Path(env_key).exists():
                 cert_file = cert_file or env_cert
                 key_file = key_file or env_key
             else:
